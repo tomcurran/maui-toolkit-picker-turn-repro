@@ -1,6 +1,6 @@
 # SfPicker turn repro (iOS)
 
-Repro for an `SfPicker` bug in [syncfusion/maui-toolkit](https://github.com/syncfusion/maui-toolkit).
+Repro for [syncfusion/maui-toolkit#445](https://github.com/syncfusion/maui-toolkit/issues/445). The fix is in [syncfusion/maui-toolkit#446](https://github.com/syncfusion/maui-toolkit/pull/446).
 
 On iOS, after the device turns from landscape to portrait, `SfPicker` can keep laying its wheel out at the old landscape width. The wheel is then wider than the picker, so the numbers sit right of centre and part of the wheel is off screen. It stays like that until the picker's size changes again.
 
@@ -41,4 +41,4 @@ We couldn't reproduce it on an iPhone 17 simulator (iOS 26.5 and 27.2) or by res
 3. The wheel's own native layout runs `CrossPlatformMeasure` at its 950-point frame. `PickerView.MeasureContent` assigns `DesiredSize` itself, so the wheel's `DesiredSize` is 950 again.
 4. `SfPickerView.CrossPlatformArrange` calls `ArrangeContentUnbounded`, which uses the larger of the picker's width and the wheel's `DesiredSize.Width`. The wheel is arranged 950 points wide, which keeps the stale width in place for the next pass.
 
-The fix makes `SfPickerView.CrossPlatformArrange` arrange a vertical picker's wheel at the picker's own width. Built against it, this repro gives the screenshot on the right above.
+#446 makes `SfPickerView.CrossPlatformArrange` arrange a vertical picker's wheel at the picker's own width. Built against #446, this repro gives the screenshot on the right above.
