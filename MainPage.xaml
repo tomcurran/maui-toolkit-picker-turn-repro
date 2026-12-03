@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:picker="clr-namespace:Syncfusion.Maui.Toolkit.Picker;assembly=Syncfusion.Maui.Toolkit"
+             x:Class="PickerTurnRepro.MainPage"
+             NavigationPage.HasNavigationBar="False">
+
+    <!-- Edge to edge, except that the top keeps clear of the status bar -->
+    <Grid SafeAreaEdges="None,Container,None,None">
+        <ScrollView SafeAreaEdges="None">
+            <VerticalStackLayout SafeAreaEdges="None" Spacing="16" Padding="0,16">
+                <Label
+                    Text="Turn the device to landscape, then back to portrait. The numbers should stay centred on the red line."
+                    HorizontalTextAlignment="Center"
+                    Margin="16,0" />
+
+                <Grid>
+                    <picker:SfPicker
+                        x:Name="Picker"
+                        HeightRequest="180"
+                        TextDisplayMode="FadeAndShrink"
+                        BackgroundColor="#EEEEEE">
+                        <picker:SfPicker.SelectedTextStyle>
+                            <picker:PickerTextStyle FontSize="40" />
+                        </picker:SfPicker.SelectedTextStyle>
+                        <picker:SfPicker.TextStyle>
+                            <picker:PickerTextStyle FontSize="30" />
+                        </picker:SfPicker.TextStyle>
+                        <picker:SfPicker.Columns>
+                            <picker:PickerColumn x:Name="Column" />
+                        </picker:SfPicker.Columns>
+                    </picker:SfPicker>
+
+                    <!-- The picker's centre -->
+                    <BoxView
+                        WidthRequest="1"
+                        HorizontalOptions="Center"
+                        Color="Red"
+                        InputTransparent="True" />
+                </Grid>
+
+                <Label
+                    x:Name="Readout"
+                    HorizontalTextAlignment="Center"
+                    FontFamily="Menlo"
+                    FontSize="14" />
+            </VerticalStackLayout>
+        </ScrollView>
+    </Grid>
+
+</ContentPage>
