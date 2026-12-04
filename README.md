@@ -12,8 +12,12 @@ This is a `dotnet new maui` app (.NET 10, MAUI 10.0.130, Syncfusion.Maui.Toolkit
 
 ## Steps
 
-1. `dotnet build -t:Run -f net10.0-ios` on the **iPhone Duo** simulator (iOS 27.2), unfolded. We used Xcode 27.2.
-2. Turn the simulator to landscape, then back to portrait.
+The iPhone Duo simulator boots folded. Start the app **while the Duo is unfolded**: if the app starts on the folded screen and the Duo is unfolded afterwards, the picker recovers.
+
+1. Boot the **iPhone Duo** simulator (iOS 27.2; we used Xcode 27.2). Unfold it with the open posture button in the Simulator toolbar, and leave it in portrait.
+2. Start the app on the unfolded screen: `dotnet build -t:Run -f net10.0-ios`, or tap its icon. If it's already running from the folded screen, quit it and start it again. The readout shows 669 / 668.
+3. **Device › Rotate Left** (⌘←). The readout shows 951 / 950.
+4. **Device › Rotate Right** (⌘→), back to portrait.
 
 **Expected:** the selected number stays centred on the red line, and the wheel is as wide as the picker.
 
@@ -25,7 +29,8 @@ This is a `dotnet new maui` app (.NET 10, MAUI 10.0.130, Syncfusion.Maui.Toolkit
 
 ## What's needed
 
-On the unfolded iPhone Duo simulator it happened every time with this page (5 of 5 runs, Toolkit 1.0.12 and 1.0.13). Each of these changes made the picker recover:
+On the unfolded iPhone Duo simulator it happened every time with this page (9 of 9 runs, Toolkit 1.0.12 and 1.0.13). Each of these changes made the picker recover:
+- starting the app while the Duo was folded, then unfolding it (2 of 2);
 - showing the navigation bar (2 of 2);
 - leaving the grid's `SafeAreaEdges` at MAUI's default, so its sides keep to the safe area too (2 of 2);
 - using an `AppShell` root, or showing the page modally without a `NavigationPage`.
